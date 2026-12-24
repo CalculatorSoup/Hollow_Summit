@@ -106,6 +106,12 @@ namespace Summit
                 RoR2.SceneCatalog.GetSceneDefFromSceneName(RegularSceneName).filterOutOfBazaar = true;
                 RoR2.SceneCatalog.GetSceneDefFromSceneName(SnowySceneName).filterOutOfBazaar = false;
             }
+            else
+            {
+                //neither stage depends on looping here, so each one should be in the bazaar only if it's enabled
+                RoR2.SceneCatalog.GetSceneDefFromSceneName(RegularSceneName).filterOutOfBazaar = !Summit.enableRegular.Value;
+                RoR2.SceneCatalog.GetSceneDefFromSceneName(SnowySceneName).filterOutOfBazaar = !Summit.enableVariant.Value;
+            }
 
             var dlc3 = Addressables.LoadAssetAsync<RoR2.ExpansionManagement.ExpansionDef>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_DLC3.DLC3_asset).WaitForCompletion();
             var dlc2 = Addressables.LoadAssetAsync<RoR2.ExpansionManagement.ExpansionDef>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_DLC2_Common.DLC2_asset).WaitForCompletion();
