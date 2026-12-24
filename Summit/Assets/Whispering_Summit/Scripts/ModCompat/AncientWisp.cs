@@ -12,30 +12,34 @@ namespace Summit
     {
         public static void AddEnemies()
         {
-            var spawnInfo = new AncientWisp.StageSpawnInfo(Summit.RegularSceneName, 0);
-            var spawnInfoLoop = new AncientWisp.StageSpawnInfo(Summit.RegularSceneName, 5);
-
-            var simuSpawnInfo = new AncientWisp.StageSpawnInfo(Summit.SimuSceneName, 0);
-            var simuSpawnInfoLoop = new AncientWisp.StageSpawnInfo(Summit.SimuSceneName, 5);
-
-            var snowySpawnInfo = new AncientWisp.StageSpawnInfo(Summit.SnowySceneName, 0);
-            var snowySpawnInfoLoop = new AncientWisp.StageSpawnInfo(Summit.SnowySceneName, 5);
-
-            if (Summit.toggleArchaicWisp.Value && !AncientWispPlugin.StageList.Contains(spawnInfo) && !AncientWispPlugin.StageList.Contains(spawnInfoLoop)) //checking if the stage isn't already in the stage list to avoid adding an extra spawn card
+            if (Summit.toggleAncientWisp.Value && !IsInStageList(Summit.RegularSceneName)) //checking if the stage isn't already in the stage list to avoid adding an extra spawn card
             {
                 DirectorAPI.Helpers.AddNewMonsterToStage(AncientWisp.AWContent.AncientWispCard, false, DirectorAPI.Stage.Custom, Summit.RegularSceneName);
                 //Log.Info("Ancient Wisp added to Hollow Crest's spawn pool.");
             }
-            if (Summit.toggleArchaicWisp.Value && !AncientWispPlugin.StageList.Contains(snowySpawnInfo) && !AncientWispPlugin.StageList.Contains(snowySpawnInfoLoop))
+            if (Summit.toggleAncientWisp.Value && !IsInStageList(Summit.SnowySceneName))
             {
                 DirectorAPI.Helpers.AddNewMonsterToStage(AncientWisp.AWContent.AncientWispCard, false, DirectorAPI.Stage.Custom, Summit.SnowySceneName);
                 //Log.Info("Ancient Wisp added to Frozen Crest's spawn pool.");
             }
-            if (Summit.toggleArchaicWisp.Value && !AncientWispPlugin.StageList.Contains(simuSpawnInfo) && !AncientWispPlugin.StageList.Contains(simuSpawnInfoLoop))
+            if (Summit.toggleAncientWisp.Value && !IsInStageList(Summit.SimuSceneName))
             {
                 DirectorAPI.Helpers.AddNewMonsterToStage(AncientWisp.AWContent.AncientWispCard, false, DirectorAPI.Stage.Custom, Summit.SimuSceneName);
                 //Log.Info("Ancient Wisp added to Hollow Crest's Simulacrum spawn pool.");
             }
+        }
+
+        //StageSpawnInfo is a class without an Equals override, so StageList.Contains never matches a new instance
+        private static bool IsInStageList(string sceneName)
+        {
+            foreach (var spawnInfo in AncientWispPlugin.StageList)
+            {
+                if (spawnInfo.GetStageName() == sceneName)
+                {
+                    return true;
+                }
+            }
+            return false;
         }
     }
 }
